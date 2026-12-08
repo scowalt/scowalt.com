@@ -5,19 +5,19 @@ pre-commit:
       run: gitleaks protect --staged --no-banner
     lint-and-format-code:
       glob: '*.{js,ts,astro}'
-      run: bunx eslint --fix {staged_files} && bunx prettier --write {staged_files}
+      run: bunx --bun eslint --fix {staged_files} && bunx --bun prettier --write {staged_files}
       stage_fixed: true
     prettier-config:
       glob: '*.{json,md,yml,yaml}'
-      run: bunx prettier --write {staged_files}
+      run: bunx --bun prettier --write {staged_files}
       stage_fixed: true
     prettier-css:
       glob: '*.css'
-      run: bunx prettier --write {staged_files}
+      run: bunx --bun prettier --write {staged_files}
       stage_fixed: true
     lint-and-format-mdx:
       glob: '*.mdx'
-      run: bunx cspell lint --no-progress --no-summary {staged_files} && bunx remark --frail --no-stdout {staged_files} && bunx prettier --write {staged_files}
+      run: bunx --bun cspell lint --no-progress --no-summary {staged_files} && bunx --bun remark --frail --no-stdout {staged_files} && bunx --bun prettier --write {staged_files}
       stage_fixed: true
     tofu-fmt:
       glob: opentofu/*.tf

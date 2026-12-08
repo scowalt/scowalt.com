@@ -31,7 +31,7 @@ jobs:
         run: bun install --frozen-lockfile
 
       - name: Check types
-        run: bunx astro check
+        run: bunx --bun astro check
 
       - name: Lint code
         run: bun run lint
@@ -68,7 +68,7 @@ jobs:
         run: bun run build
 
       - name: Validate Worker deployment without credentials
-        run: bunx wrangler deploy --dry-run
+        run: bunx --bun wrangler deploy --dry-run
         env:
           WRANGLER_SEND_METRICS: 'false'
 

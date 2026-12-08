@@ -12,6 +12,12 @@ bad() {
 }
 warn() { echo "warn $*"; }
 
+if command -v bun >/dev/null 2>&1; then
+  ok "bun $(bun --version) is on PATH"
+else
+  bad "bun is not on PATH; drive.mjs and the dev server run on Bun"
+fi
+
 if [ ! -f "$state" ]; then
   bad "no instance launched from this checkout ($state missing); run launch.sh"
   exit 1

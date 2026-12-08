@@ -27,7 +27,7 @@ Preconditions:
 - **Check images.** Each image named `Screenshot of <title>` has `naturalWidth > 0`. Screenshot `projects-01-projects.png`.
 - **Open a card.** Choose the card of the first project. The URL ends in `/projects/<slug>`, and the h1 equals its title. Screenshot `projects-02-card-to-<slug>.png`.
 - **Go back.** Choose `← Back to Projects`. The URL ends in `/projects`, and the card count equals the number of projects.
-- **Run it.** `node .agents/skills/verify/scripts/drive.mjs projects`, plus `--viewport mobile projects`. Below the `md` breakpoint the cards stack vertically.
+- **Run it.** `bun .agents/skills/verify/scripts/drive.mjs projects`, plus `--viewport mobile projects`. Below the `md` breakpoint the cards stack vertically.
 
 ## Gotchas
 

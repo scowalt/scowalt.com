@@ -24,7 +24,7 @@ Preconditions:
 
 - **Visit every project.** For each MDX file, sorted by `order`, visit `/projects/<slug>`. The response is 200, the h1 equals the title, the screenshot loads, the title and repo links match the frontmatter, and `.prose h2` exists. Screenshot `project-detail-NN-project-<slug>.png` for each.
 - **Visit an unknown slug.** Visit `/projects/does-not-exist`. The URL path stays `/projects/does-not-exist`, the status is 404, and the h1 reads `404`. Screenshot `project-detail-NN-unknown-slug.png`. The driver expects this 404 and does not report it as a failure.
-- **Run it.** `node .agents/skills/verify/scripts/drive.mjs project-detail`.
+- **Run it.** `bun .agents/skills/verify/scripts/drive.mjs project-detail`.
 
 ## Gotchas
 

@@ -21,6 +21,15 @@ if tmux has-session -t "$session" 2>/dev/null; then
   exit 1
 fi
 
+if ! command -v bun >/dev/null 2>&1; then
+  echo "bun is not on PATH; install it (mise install) before launching" >&2
+  exit 1
+fi
+if [ "$mode" = preview ] && ! command -v node >/dev/null 2>&1; then
+  echo "preview runs wrangler dev, which refuses to serve requests under Bun (oven-sh/bun#39247) and needs Node on PATH; use dev mode or put Node on PATH" >&2
+  exit 1
+fi
+
 mkdir -p "$state_dir"
 cd "$root"
 
@@ -38,7 +47,7 @@ if [ "$mode" = preview ]; then
 fi
 
 : >"$log"
-serve=(portless run --tailscale astro dev)
+serve=(portless run --tailscale bunx --bun astro dev --ignore-lock)
 if [ "$mode" = preview ]; then
   serve=(portless run --tailscale bash -c 'exec wrangler dev --port "$PORT" --ip "$HOST"')
 fi
