@@ -70,6 +70,9 @@ export default defineConfig({
         "img-src 'self' data:",
         "font-src 'self'",
       ],
+      scriptDirective: {
+        resources: ["'self'", 'https://static.cloudflareinsights.com'],
+      },
     },
   },
   markdown: {
