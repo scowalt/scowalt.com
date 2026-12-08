@@ -21,7 +21,7 @@ Preconditions:
 
 - **Open a missing path.** Visit `/definitely-not-a-page`. The status is 404, and the h1 reads `404`. Screenshot `not-found-01-not-found.png`.
 - **Go home.** Choose `Back to the homepage`. The URL path is `/`, and the h1 is `Scott Walters`.
-- **Run it.** `node .agents/skills/verify/scripts/drive.mjs not-found`.
+- **Run it.** `bun .agents/skills/verify/scripts/drive.mjs not-found`.
 
 ## Gotchas
 

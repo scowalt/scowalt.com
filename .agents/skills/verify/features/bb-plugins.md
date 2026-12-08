@@ -27,7 +27,7 @@ Preconditions:
 - **Check links.** Each `a.plugin` card has the plugin's `repo` as its `href` and opens in a new tab. Each card's image loads. Each fork credit links to `forkOf.url`.
 - **Check it stays hidden.** Visit `/`. No `a[href="/bb"]` exists.
 - **Go home.** Revisit `/bb`, screenshot `bb-plugins-01-bb-plugins.png`, choose `← Home`. The h1 is `Scott Walters`.
-- **Run it.** `node .agents/skills/verify/scripts/drive.mjs bb-plugins`.
+- **Run it.** `bun .agents/skills/verify/scripts/drive.mjs bb-plugins`.
 
 ## Gotchas
 

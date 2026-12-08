@@ -27,7 +27,7 @@ Preconditions:
 - **Read the link lines.** Find each link by its `buttonText` as the exact accessible name. Each name matches exactly one link, whose `href` equals the source. External links have `target="_blank"` and `rel` that contains `noopener`. Links with an icon contain one `svg`. Screenshot `home-01-home.png`.
 - **Follow Working With Me.** Choose `Working With Me`. The URL ends in `/working-with-me`, and the h1 contains `Working with Me`.
 - **Come back and follow Projects.** Use the browser's Back button, then choose `Projects`. The URL ends in `/projects`, and the h1 is `Projects`. Screenshot `home-02-home-to-projects.png`.
-- **Run it.** `node .agents/skills/verify/scripts/drive.mjs home`, and `--viewport mobile home` for the narrow layout.
+- **Run it.** `bun .agents/skills/verify/scripts/drive.mjs home`, and `--viewport mobile home` for the narrow layout.
 
 ## Gotchas
 

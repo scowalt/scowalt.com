@@ -7,13 +7,13 @@ description: Launch scowalt.com (the static Astro site that Cloudflare Workers s
 
 The site is a personal landing page that Astro prerenders to static HTML. Cloudflare serves the files as the static assets of the `scowalt-com` Worker, which has no script. Visitors only read pages and follow links. There are no forms, accounts, or stored data. The surface is the web UI, and every proof comes from a real browser that loads the real routes.
 
-All commands run from the repository root. The helpers live in `.agents/skills/verify/scripts/`. `.claude/skills/verify` is a symlink to this directory.
+All commands run from the repository root. Bun is the only runtime: the driver, the dev server and every package script run on it. The helpers live in `.agents/skills/verify/scripts/`. `.claude/skills/verify` is a symlink to this directory.
 
 | Step    | Command                                                     |
 | ------- | ----------------------------------------------------------- |
 | Launch  | `.agents/skills/verify/scripts/launch.sh [preview\|dev]`     |
 | Doctor  | `.agents/skills/verify/scripts/doctor.sh`                   |
-| Drive   | `node .agents/skills/verify/scripts/drive.mjs [journey...]` |
+| Drive   | `bun .agents/skills/verify/scripts/drive.mjs [journey...]` |
 | Cleanup | `.agents/skills/verify/scripts/cleanup.sh`                  |
 
 ## Launch
@@ -22,15 +22,16 @@ All commands run from the repository root. The helpers live in `.agents/skills/v
 .agents/skills/verify/scripts/launch.sh preview
 ```
 
-`preview` is the default and the mode to use for proof. It runs `bun run build` and then `wrangler dev` through `portless run --tailscale`. Wrangler serves `dist/` with the production `wrangler.toml`, so asset matching, trailing-slash redirects, `_headers`, and the `404-page` fallback behave as they do on Cloudflare. `dev` runs `portless run --tailscale astro dev` and serves source changes with HMR, so use it to iterate. `dev` differs from production: Vite serves `public/` and the CSS and scripts, and pages send no CSP. Use `preview` for any claim about production behavior.
+`preview` is the default and the mode to use for proof. It runs `bun run build` and then `wrangler dev` through `portless run --tailscale`. `wrangler dev` is the one process that needs Node on `PATH`, because Wrangler 4.162 refuses to forward requests under Bun (oven-sh/bun#39247). `launch.sh preview` exits with that message when Node is missing; `dev` needs only Bun for the repository's own commands. The Portless CLI that both modes run through is a machine-wide tool and keeps its own Node. Wrangler serves `dist/` with the production `wrangler.toml`, so asset matching, trailing-slash redirects, `_headers`, and the `404-page` fallback behave as they do on Cloudflare. `dev` runs `portless run --tailscale bunx --bun astro dev --ignore-lock` and serves source changes with HMR, so use it to iterate. `dev` differs from production: Vite serves `public/` and the CSS and scripts, and pages send no CSP. Use `preview` for any claim about production behavior.
 
 The script does these steps:
 
-1. Install dependencies if `node_modules` is missing.
-2. Run `bunx playwright install --only-shell chromium`. This step does nothing when the browser is cached.
-3. Start Portless in the tmux session `verify-scowalt-<hash of checkout path>`.
-4. Wait until `GET /` returns `<title>Scott Walters</title>`. This takes about 30 s for `preview`, which includes the build.
-5. Print the local URL and the tailnet URL, and write them to `tmp/verify/server.env`.
+1. Require `bun` on `PATH`.
+2. Install dependencies if `node_modules` is missing.
+3. Run `bunx playwright install --only-shell chromium`. This step does nothing when the browser is cached.
+4. Start Portless in the tmux session `verify-scowalt-<hash of checkout path>`.
+5. Wait until `GET /` returns `<title>Scott Walters</title>`. This takes about 30 s for `preview`, which includes the build.
+6. Print the local URL and the tailnet URL, and write them to `tmp/verify/server.env`.
 
 Portless assigns the port and a hostname for each worktree, for example `https://<branch>.scowalt-com.localhost`. Never pass a port, and never use `--force`. The server log is `tmp/verify/server.log`, and the build log is `tmp/verify/build.log`.
 
@@ -48,6 +49,7 @@ To pick up source changes in `preview` mode, run cleanup and then launch again. 
 
 This check is read-only. Run it before driving, and again whenever something looks wrong. It fails (exit 1) when any of these is true:
 
+- `bun` is not on `PATH`.
 - `tmp/verify/server.env` is missing, or its tmux session is gone.
 - Portless has no route for the URL, or the route's pid is not a descendant of our tmux session. In that case, someone else owns the route, so do not drive it or kill it.
 - `GET /` is not the home page.
@@ -60,14 +62,14 @@ A tailnet URL that does not return 200 is only a warning, because the local URL 
 ## Drive
 
 ```bash
-node .agents/skills/verify/scripts/drive.mjs --list
-node .agents/skills/verify/scripts/drive.mjs                                # every journey, 1280x900
-node .agents/skills/verify/scripts/drive.mjs projects project-detail        # selected journeys
-node .agents/skills/verify/scripts/drive.mjs --viewport mobile home         # 390x844
-node .agents/skills/verify/scripts/drive.mjs --url https://<other-base> home
+bun .agents/skills/verify/scripts/drive.mjs --list
+bun .agents/skills/verify/scripts/drive.mjs                                # every journey, 1280x900
+bun .agents/skills/verify/scripts/drive.mjs projects project-detail        # selected journeys
+bun .agents/skills/verify/scripts/drive.mjs --viewport mobile home         # 390x844
+bun .agents/skills/verify/scripts/drive.mjs --url https://<other-base> home
 ```
 
-The driver uses Playwright (`playwright`, a devDependency) with headless Chromium. Each journey gets a fresh browser context. The driver opens pages and clicks links by ARIA role and accessible name, the way a visitor would. It never clicks external links. For those links it checks `href`, `target="_blank"`, and `rel="noopener"`, so the run stays on the local site.
+The driver runs on Bun (`#!/usr/bin/env bun`) and uses Playwright (`playwright`, a devDependency) with headless Chromium. Each journey gets a fresh browser context. The driver opens pages and clicks links by ARIA role and accessible name, the way a visitor would. It never clicks external links. For those links it checks `href`, `target="_blank"`, and `rel="noopener"`, so the run stays on the local site.
 
 The expected data comes from the source, not from constants in the driver:
 

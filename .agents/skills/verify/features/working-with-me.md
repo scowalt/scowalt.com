@@ -24,7 +24,7 @@ Preconditions:
 - **Check section links.** The count of `.prose a.header-anchor` equals the count of `.prose` headings. Choose the second anchor. The URL hash equals that anchor's `href`.
 - **Check footnotes.** At least one `a[data-footnote-ref]` exists, and the element its `href` points to exists. Screenshot `working-with-me-01-working-with-me.png`.
 - **Go home.** Choose `← Home`. The URL path is `/`, and the h1 is `Scott Walters`.
-- **Run it.** `node .agents/skills/verify/scripts/drive.mjs working-with-me`.
+- **Run it.** `bun .agents/skills/verify/scripts/drive.mjs working-with-me`.
 
 ## Gotchas
 
