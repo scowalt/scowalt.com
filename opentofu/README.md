@@ -5,22 +5,25 @@ This directory contains OpenTofu configuration for managing the GitHub repositor
 ## Setup
 
 1. Install OpenTofu: <https://opentofu.org/docs/intro/install/>
-2. Set up GitHub authentication (requires GITHUB_TOKEN environment variable or GitHub CLI)
-3. Initialize OpenTofu: `tofu init`
+2. Run every command through Mission Control's Infisical project
+   (`mission-control`, environment `dev`). It supplies the R2 state credentials
+   (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`) and the `GITHUB_TOKEN` the
+   GitHub provider uses:
+
+   ```bash
+   alias mc-tofu='infisical run --projectId 83fd3cf7-115f-4199-9e19-44a03303e676 --env dev -- tofu'
+   ```
+
+3. Initialize OpenTofu: `mc-tofu init`
+
+CI validates without remote state (`tofu init -backend=false`) and needs no
+Infisical access.
 
 ## Usage
 
-- **Plan changes**: `tofu plan`
-- **Apply changes**: `tofu apply`
-- **Check current state**: `tofu show`
-
-## Authentication
-
-This configuration uses the GitHub provider, which can authenticate via:
-
-- GitHub CLI (`gh auth login`)
-- GITHUB_TOKEN environment variable
-- GitHub App installation
+- **Plan changes**: `mc-tofu plan`
+- **Apply changes**: `mc-tofu apply`
+- **Check current state**: `mc-tofu show`
 
 ## What's Managed
 
