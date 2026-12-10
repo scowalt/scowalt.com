@@ -19,5 +19,14 @@ resource "github_repository" "scowalt_com" {
   squash_merge_commit_title   = "COMMIT_OR_PR_TITLE"
   squash_merge_commit_message = "COMMIT_MESSAGES"
 
+  security_and_analysis {
+    secret_scanning {
+      status = "enabled"
+    }
+    secret_scanning_push_protection {
+      status = "enabled"
+    }
+  }
+
   topics = ["personal", "website", "astro", "cloudflare-pages"]
 }
