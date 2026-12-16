@@ -42,9 +42,9 @@ privileged `pull_request_target` or `workflow_run` jobs.
 
 ## Previews
 
-Each pull request deploys the Worker `scowalt-com-pr-<number>` to `workers.dev`
-as stage `pr-<number>`, and Woodpecker destroys it when the pull request closes.
-The preview is a separate Worker with no production routes, bindings or data.
+Each pull request deploys the Worker `scowalt-com-site-pr-<number>-<suffix>` to
+`workers.dev` as stage `pr-<number>`, and Woodpecker destroys it when the pull
+request closes. It has no production routes, bindings or data.
 Only the pipeline's `preview` step holds the deploy token, and the step runs no
 repository install or build code.
 
