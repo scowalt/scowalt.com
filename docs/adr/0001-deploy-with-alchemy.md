@@ -14,7 +14,7 @@ Cloudflare Workers Builds deployed the site with `wrangler deploy`. Wrangler kep
 
 `alchemy.run.ts` declares an assets-only `Cloudflare.Worker` that serves `dist/`. Woodpecker deploys stage `prod` on every push to `main`, deploys stage `pr-<number>` for each pull request, and destroys that stage when the pull request closes. To deploy by hand, run `bun run build` first.
 
-The deploy token never shares a step with the build. The `build` step installs packages and runs Astro without it. The `deploy`, `preview` and `destroy-preview` steps get the token, reuse that workspace, install nothing, and run only Alchemy. A compromised Astro or Vite release therefore never sees the token, which can write every Worker in the account.
+The deploy token never shares a step with the build. The `build` step installs packages and runs Astro without it. The `deploy`, `preview` and `destroy-preview` steps get the token. Each first deletes every `node_modules` the build step left, and reinstalls from `bun.lock` with `--ignore-scripts`. Only then does it run Alchemy. No package's install script runs while the token is present, and nothing the build wrote into `node_modules` can run with the token. A compromised Astro or Vite release therefore never sees the token, which can write every Worker in the account.
 
 Alchemy keeps its state in the private R2 bucket `alchemy-state-scowalt-com`, which Mission Control OpenTofu owns. `alchemy/r2-state.ts` adapts the bucket to Alchemy's bucket-state interface through Bun's built-in S3 client. The Woodpecker secret `alchemy_deploy_token` is the only credential. It can write Workers scripts in the account and objects in this one bucket. Mission Control's `ops/alchemy-deploy/mint-tokens.ts` mints and rotates it.
 
