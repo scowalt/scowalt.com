@@ -8,6 +8,16 @@
     {
       "matchUpdateTypes": ["major"],
       "addLabels": ["major-update"]
+    },
+    {
+      "description": "Alchemy and Effect are a pinned dependency exception (docs/adr/0001-deploy-with-alchemy.md). Upgrade them by hand.",
+      "matchPackageNames": [
+        "alchemy",
+        "/^@alchemy\\.run\\//",
+        "effect",
+        "/^@effect\\//"
+      ],
+      "enabled": false
     }
   ]
 }

@@ -22,7 +22,7 @@ All commands run from the repository root. Bun is the only runtime: the driver, 
 .agents/skills/verify/scripts/launch.sh preview
 ```
 
-`preview` is the default and the mode to use for proof. It runs `bun run build` and then `wrangler dev` through `portless run --tailscale`. `wrangler dev` is the one process that needs Node on `PATH`, because Wrangler 4.162 refuses to forward requests under Bun (oven-sh/bun#39247). `launch.sh preview` exits with that message when Node is missing; `dev` needs only Bun for the repository's own commands. The Portless CLI that both modes run through is a machine-wide tool and keeps its own Node. Wrangler serves `dist/` with the production `wrangler.toml`, so asset matching, trailing-slash redirects, `_headers`, and the `404-page` fallback behave as they do on Cloudflare. `dev` runs `portless run --tailscale bunx --bun astro dev --ignore-lock` and serves source changes with HMR, so use it to iterate. `dev` differs from production: Vite serves `public/` and the CSS and scripts, and pages send no CSP. Use `preview` for any claim about production behavior.
+`preview` is the default and the mode to use for proof. It runs `bun run build` and then `wrangler dev` through `portless run --tailscale`. `wrangler dev` is the one process that needs Node on `PATH`, because Wrangler 4.162 refuses to forward requests under Bun (oven-sh/bun#39247). `launch.sh preview` exits with that message when Node is missing; `dev` needs only Bun for the repository's own commands. The Portless CLI that both modes run through is a machine-wide tool and keeps its own Node. Wrangler serves `dist/` with `.agents/skills/verify/wrangler.toml`, which mirrors the assets settings in `alchemy.run.ts`, so asset matching, trailing-slash redirects, `_headers`, and the `404-page` fallback behave as they do on Cloudflare. `dev` runs `portless run --tailscale bunx --bun astro dev --ignore-lock` and serves source changes with HMR, so use it to iterate. `dev` differs from production: Vite serves `public/` and the CSS and scripts, and pages send no CSP. Use `preview` for any claim about production behavior.
 
 The script does these steps:
 
@@ -55,7 +55,7 @@ This check is read-only. Run it before driving, and again whenever something loo
 - `GET /` is not the home page.
 - The served mode does not match the launched mode. The check looks for `/@vite/client` in the HTML.
 - `dev` mode does not serve `/@vite/client` and `/images/me.webp`.
-- In `preview` mode, any file under `src/` or `public/`, `astro.config.mjs`, `package.json`, or `wrangler.toml` is newer than `dist/index.html`. The build is stale, so launch again.
+- In `preview` mode, any file under `src/` or `public/`, `astro.config.mjs`, `package.json`, or `alchemy.run.ts` is newer than `dist/index.html`. The build is stale, so launch again.
 
 A tailnet URL that does not return 200 is only a warning, because the local URL still works. A 403 means `server.allowedHosts` in `astro.config.mjs` no longer allows the hostname in `PORTLESS_TAILSCALE_URL` (see [the Gotchas](features/README.md#gotchas)).
 
@@ -80,7 +80,7 @@ A content edit therefore changes what the driver expects. If the driver can't pa
 
 Every journey also fails on any browser console error, uncaught page error, or 4xx/5xx response. The only exceptions are the deliberate 404 navigations in `not-found` and `project-detail`.
 
-Journeys, one for each [feature map](features/README.md) entry: `home`, `projects`, `project-detail`, `working-with-me`, `bb-plugins`, and `not-found`. Before you report a change as verified, drive every journey whose feature file lists a path that the change touches. A change to `Layout.astro`, `global.css`, `astro.config.mjs`, `wrangler.toml`, or `public/_headers` affects every page, so run all journeys at both viewports.
+Journeys, one for each [feature map](features/README.md) entry: `home`, `projects`, `project-detail`, `working-with-me`, `bb-plugins`, and `not-found`. Before you report a change as verified, drive every journey whose feature file lists a path that the change touches. A change to `Layout.astro`, `global.css`, `astro.config.mjs`, `alchemy.run.ts`, or `public/_headers` affects every page, so run all journeys at both viewports.
 
 Exit code `0` means every check passed. The output prints `PASS` or `FAIL` for each journey and lists each failed check with its detail.
 
@@ -96,7 +96,7 @@ Proof standards:
 - Drive the real route through the served static assets, and use `preview` for any claim about production behavior. Do not substitute `curl` or a test-only page.
 - The driver's checks do not judge layout, so open the screenshots of the pages you changed and inspect them. A visual change counts as verified only after you have looked at it at both viewports.
 - Cite the run directory and the journeys you drove. If a journey fails for a reason you did not cause, report it and its check output. Do not edit the driver to make it pass.
-- `wrangler deploy --dry-run` and the production build prove packaging, not behavior. The deployed site is `https://scowalt.com`. Fetch it read-only if you need to compare, and never deploy from here.
+- `alchemy plan` and the production build prove packaging, not behavior. The deployed site is `https://scowalt.com`. Fetch it read-only if you need to compare, and never deploy from here.
 
 ## Cleanup
 

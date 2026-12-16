@@ -73,7 +73,7 @@ if [ "$MODE" = dev ]; then
 fi
 
 if [ "$MODE" = preview ]; then
-  newest_source="$(find "$root/src" "$root/public" "$root/astro.config.mjs" "$root/package.json" "$root/wrangler.toml" -type f -newer "$root/dist/index.html" 2>/dev/null | head -1)"
+  newest_source="$(find "$root/src" "$root/public" "$root/astro.config.mjs" "$root/package.json" "$root/alchemy.run.ts" -type f -newer "$root/dist/index.html" 2>/dev/null | head -1)"
   if [ -n "$newest_source" ]; then
     bad "dist/ is older than $newest_source; preview serves a stale build, relaunch"
   else

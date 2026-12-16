@@ -18,11 +18,16 @@
     "prepare": "[ -n \"$CI\" ] || lefthook install"
   },
   "devDependencies": {
+    "@alchemy.run/cloudflare": "2.0.0-beta.88",
     "@astrojs/check": "0.9.12",
+    "@effect/platform-bun": "4.2.1",
+    "@effect/platform-node": "4.2.1",
     "@eslint/js": "10.0.1",
     "@typescript-eslint/eslint-plugin": "8.70.1",
     "@typescript-eslint/parser": "8.70.1",
+    "alchemy": "2.0.0-beta.88",
     "cspell": "10.3.4",
+    "effect": "4.2.1",
     "eslint": "10.11.0",
     "eslint-plugin-astro": "3.2.1",
     "globals": "17.12.0",

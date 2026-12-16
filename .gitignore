@@ -2,6 +2,7 @@ node_modules
 
 .astro
 .wrangler
+.alchemy/
 
 .env
 .env.local

@@ -31,4 +31,4 @@ Preconditions:
 - `url` and `repo` are read with a one-line regex. A value that wraps to a second line is not compared.
 - The title link's accessible name is the title, which a heading also contains. The driver uses `exact: true` so that it does not also match a card or the image alt text.
 - No project sets `repo` today, so `detail-repo-link` is not exercised until one does.
-- `getStaticPaths()` in `src/pages/projects/[slug].astro` decides which slugs exist. An unknown slug reaches the 404 page through `not_found_handling` in `wrangler.toml`. A change to either file needs this journey.
+- `getStaticPaths()` in `src/pages/projects/[slug].astro` decides which slugs exist. An unknown slug reaches the 404 page through `notFoundHandling` in `alchemy.run.ts`. A change to either file needs this journey.
