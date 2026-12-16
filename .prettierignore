@@ -4,6 +4,6 @@ node_modules/
 opentofu/
 *.md
 bun.lock
-wrangler.toml
 .claude/
 .vscode/
+alchemy/

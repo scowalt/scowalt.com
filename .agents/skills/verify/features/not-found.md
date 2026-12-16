@@ -26,4 +26,4 @@ Preconditions:
 ## Gotchas
 
 - Chromium logs `Failed to load resource: 404` for the missing document. The driver ignores console errors and responses only for the 404 URLs that it requested on purpose. Any other 404 on this page still fails the journey.
-- The status comes from `not_found_handling = "404-page"` in `wrangler.toml`, which serves `dist/404.html` with status 404 for any path that matches no file. `src/pages/404.astro` only supplies the markup. Run this journey after a change to either file.
+- The status comes from `notFoundHandling: "404-page"` in `alchemy.run.ts`, which serves `dist/404.html` with status 404 for any path that matches no file. `src/pages/404.astro` only supplies the markup. Run this journey after a change to either file.

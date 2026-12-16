@@ -1,0 +1,45 @@
+when:
+  - event: [push, pull_request, pull_request_closed]
+
+labels:
+  ci_os: linux
+
+variables:
+  bun-image: &bun-image oven/bun:1.4.4-debian@sha256:93d5032fe06d163427822dc1598f420363759bb18155c9cc90eb1be05a64a19e
+  alchemy-environment: &alchemy-environment
+    CLOUDFLARE_API_TOKEN:
+      from_secret: alchemy_deploy_token
+    CLOUDFLARE_ACCOUNT_ID: a2dd27ff56de48a73e384881d22e60e2
+    ALCHEMY_TELEMETRY_DISABLED: '1'
+
+steps:
+  - name: build
+    image: *bun-image
+    commands:
+      - bun install --frozen-lockfile
+      - bun run build
+
+  - name: deploy
+    image: *bun-image
+    environment: *alchemy-environment
+    commands:
+      - bun alchemy deploy --stage prod --no-input --yes
+    when:
+      - event: push
+        branch: main
+
+  - name: preview
+    image: *bun-image
+    environment: *alchemy-environment
+    commands:
+      - bun alchemy deploy --stage pr-$CI_COMMIT_PULL_REQUEST --no-input --yes
+    when:
+      - event: pull_request
+
+  - name: destroy-preview
+    image: *bun-image
+    environment: *alchemy-environment
+    commands:
+      - bun alchemy destroy --stage pr-$CI_COMMIT_PULL_REQUEST --no-input --yes
+    when:
+      - event: pull_request_closed

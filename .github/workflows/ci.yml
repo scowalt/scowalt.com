@@ -67,11 +67,6 @@ jobs:
       - name: Build project
         run: bun run build
 
-      - name: Validate Worker deployment without credentials
-        run: bunx --bun wrangler deploy --dry-run
-        env:
-          WRANGLER_SEND_METRICS: 'false'
-
   opentofu-validation:
     name: OpenTofu Validation
     runs-on: ubuntu-latest

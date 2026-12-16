@@ -49,7 +49,7 @@ fi
 : >"$log"
 serve=(portless run --tailscale bunx --bun astro dev --ignore-lock)
 if [ "$mode" = preview ]; then
-  serve=(portless run --tailscale bash -c 'exec wrangler dev --port "$PORT" --ip "$HOST"')
+  serve=(portless run --tailscale bash -c 'exec wrangler dev --config .agents/skills/verify/wrangler.toml --port "$PORT" --ip "$HOST"')
 fi
 tmux new-session -d -s "$session" -c "$root" -e WRANGLER_SEND_METRICS=false \
   bash -c '"${@:2}" 2>&1 | tee "$1"' launch "$log" "${serve[@]}"
