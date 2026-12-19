@@ -315,9 +315,8 @@ const journeys = {
       await page.title()
     );
     check(
-      'page asks search engines not to index it',
-      (await page.locator('meta[name="robots"]').getAttribute('content')) ===
-        'noindex'
+      'page lets search engines index it',
+      (await page.locator('meta[name="robots"]').count()) === 0
     );
     const groups = ['built', 'fork'];
     const shown = await page.locator('main h3').allTextContents();
@@ -354,13 +353,15 @@ const journeys = {
         );
       }
     }
-    const home = await goto('/');
+    await goto('/projects');
+    await page.getByRole('link', { name: /bb Plugins/ }).click();
+    await page.waitForURL((url) => url.pathname === '/bb');
+    await page.waitForFunction(() => document.getAnimations().length === 0);
     check(
-      'landing page does not link to /bb',
-      home?.status() === 200 &&
-        (await page.locator('a[href="/bb"]').count()) === 0
+      'the bb Plugins card on /projects opens /bb',
+      (await page.getByRole('heading', { level: 1 }).textContent())?.trim() ===
+        'bb Plugins'
     );
-    await goto('/bb');
     await shot('bb-plugins');
     await page.getByRole('link', { name: '← Home' }).click();
     await page.waitForURL((url) => url.pathname === '/');

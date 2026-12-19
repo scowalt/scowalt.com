@@ -12,7 +12,7 @@
     "name": "Thread Resolved",
     "group": "built",
     "order": 2,
-    "description": "Puts a checkmark on threads whose work is resolved or picked up by another thread, judged by a free OpenCode model.",
+    "description": "Puts a checkmark on threads whose work is resolved or picked up by another thread, and a progress ring on the rest, judged by an OpenCode Go model.",
     "repo": "https://github.com/scowalt/bb-plugin-thread-resolved"
   },
   {
@@ -20,7 +20,7 @@
     "name": "Usage Pace",
     "group": "built",
     "order": 3,
-    "description": "Shows whether the current burn rate lasts until each quota window resets, across multiple accounts, with Codex and Claude reset details.",
+    "description": "Shows whether the current burn rate lasts until each quota window resets, across multiple accounts, with Codex and Claude reset details and Grok Build usage.",
     "repo": "https://github.com/scowalt/bb-plugin-usage-pace",
     "forkOf": {
       "name": "chug2k/bb-plugin-usage-pace",
@@ -48,14 +48,26 @@
     "name": "Next Prompt",
     "group": "built",
     "order": 6,
-    "description": "Suggests a few messages you might send next after each agent turn, written by an OpenCode Go model and shown as chips above the composer.",
+    "description": "Suggests a few messages you might send next after each agent turn, written through Claude Code or OpenCode Go and shown as chips above the composer.",
     "repo": "https://github.com/scowalt/bb-plugin-next-prompt"
+  },
+  {
+    "id": "iris",
+    "name": "Iris",
+    "group": "fork",
+    "order": 7,
+    "description": "Lets agents answer with live cards in chat: charts, tables, plans, diffs, test runs and pickers. My patch adds a setting for how long a picker waits for an answer.",
+    "repo": "https://github.com/scowalt/bb-plugin-iris",
+    "forkOf": {
+      "name": "vburojevic/bb-plugin-iris",
+      "url": "https://github.com/vburojevic/bb-plugin-iris"
+    }
   },
   {
     "id": "bb-sidebar",
     "name": "BB Sidebar",
     "group": "fork",
-    "order": 7,
+    "order": 8,
     "description": "A thread sidebar with manual and automatic sorting, snooze, and settle. My patches snooze threads waiting on a scheduled wakeup and keep a parent unread while its subagents work.",
     "repo": "https://github.com/scowalt/bb-sidebar",
     "forkOf": {
@@ -67,12 +79,24 @@
     "id": "magic-compose",
     "name": "Magic Compose",
     "group": "fork",
-    "order": 8,
-    "description": "Picks the project, machine, model, and reasoning level for a new thread as you type. My patch lets it run through OpenCode.",
+    "order": 9,
+    "description": "Picks the project, machine, and environment for a new thread as you type. My patch lets it run through OpenCode.",
     "repo": "https://github.com/scowalt/sawyer-plugins/tree/main/plugins/magic-compose",
     "forkOf": {
       "name": "SawyerHood/sawyer-plugins",
       "url": "https://github.com/SawyerHood/sawyer-plugins"
+    }
+  },
+  {
+    "id": "gitea",
+    "name": "Gitea",
+    "group": "fork",
+    "order": 10,
+    "description": "Browses Gitea issues and pull requests in bb. My patches link them to threads and show each thread's pull requests with their CI and review status.",
+    "repo": "https://github.com/scowalt/bb-plugin-gitea",
+    "forkOf": {
+      "name": "Nick-Motion/bb-plugin-gitea",
+      "url": "https://github.com/Nick-Motion/bb-plugin-gitea"
     }
   }
 ]

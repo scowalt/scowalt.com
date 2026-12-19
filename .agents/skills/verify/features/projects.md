@@ -1,6 +1,6 @@
 # Projects index
 
-`/projects` lists each project as a card with its screenshot, title, and description. Cards are sorted by the `order` field in each project's frontmatter. Choosing a card opens that project's detail page.
+`/projects` lists each project as a card with its screenshot, title, and description. Cards are sorted by the `order` field in each project's frontmatter. Choosing a card opens that project's detail page. After the project cards, a last `bb Plugins` card opens `/bb` (see [bb Plugins](./bb-plugins.md)).
 
 ## Sub-features
 
