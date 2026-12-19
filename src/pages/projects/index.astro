@@ -23,9 +23,15 @@ projects.sort((a, b) => a.data.order - b.data.order);
           title={project.data.title}
           description={project.data.description}
           screenshot={project.data.screenshot}
-          slug={project.id}
+          href={`/projects/${project.id}`}
         />
       ))}
+      <ProjectCard
+        title="bb Plugins"
+        description="The plugins I've built or patched for bb, the agent IDE I run all my coding agents in."
+        screenshot="bb-plugins.png"
+        href="/bb"
+      />
     </div>
   </main>
 </Layout>

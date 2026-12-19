@@ -3,13 +3,13 @@ interface Props {
   title: string;
   description: string;
   screenshot: string;
-  slug: string;
+  href: string;
 }
 
-const { title, description, screenshot, slug } = Astro.props;
+const { title, description, screenshot, href } = Astro.props;
 ---
 
-<a href={`/projects/${slug}`} class="project-card">
+<a href={href} class="project-card">
   <img
     src={`/images/projects/${screenshot}`}
     alt={`Screenshot of ${title}`}
