@@ -1,6 +1,10 @@
 when:
   - event: [push, pull_request, pull_request_closed]
 
+concurrency:
+  limit: 1
+  group: deploy-${CI_COMMIT_PULL_REQUEST}
+
 labels:
   ci_os: linux
 
