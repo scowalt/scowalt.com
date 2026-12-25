@@ -3,7 +3,7 @@ when:
 
 concurrency:
   limit: 1
-  group: deploy-${CI_COMMIT_PULL_REQUEST}
+  group: deploy-${CI_COMMIT_BRANCH}-${CI_COMMIT_PULL_REQUEST}
 
 labels:
   ci_os: linux
